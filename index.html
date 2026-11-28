@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>お弁当パズル</title>
+<title>Bento Puzzle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
@@ -157,20 +157,20 @@ details p{margin:6px 0}
 <div class="wrap">
   <header>
     <div>
-      <h1>お弁当パズル</h1>
+      <h1>Bento Puzzle</h1>
       <p class="greet" id="greet"></p>
     </div>
-    <p class="served">お届けしたお弁当 <strong id="served">0</strong> 個</p>
+    <p class="served">Bentos delivered <strong id="served">0</strong></p>
   </header>
 
-  <div class="levels" role="group" aria-label="むずかしさ">
-    <button type="button" data-level="easy">やさしい</button>
-    <button type="button" data-level="normal">ふつう</button>
-    <button type="button" data-level="deep">じっくり</button>
+  <div class="levels" role="group" aria-label="Difficulty">
+    <button type="button" data-level="easy">Easy</button>
+    <button type="button" data-level="normal">Normal</button>
+    <button type="button" data-level="deep">Challenge</button>
   </div>
 
   <div class="game">
-    <section class="card" aria-label="お客様とお弁当箱">
+    <section class="card" aria-label="Customer and bento box">
       <div class="customer">
         <div class="face" id="face" aria-hidden="true"></div>
         <div>
@@ -178,30 +178,30 @@ details p{margin:6px 0}
           <p class="bubble" id="order"></p>
         </div>
       </div>
-      <ul class="checklist" id="checklist" aria-label="ご注文のメモ"></ul>
+      <ul class="checklist" id="checklist" aria-label="Order notes"></ul>
 
       <div class="bento-area">
-        <svg id="bento" viewBox="0 0 480 340" role="group" aria-label="お弁当箱"></svg>
+        <svg id="bento" viewBox="0 0 480 340" role="group" aria-label="Bento box"></svg>
       </div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <div class="actions">
-        <button type="button" id="takeOut" disabled>取り出す</button>
-        <button type="button" id="clearAll">はじめからつめ直す</button>
+        <button type="button" id="takeOut" disabled>Take out</button>
+        <button type="button" id="clearAll">Repack from start</button>
       </div>
     </section>
 
-    <section class="card tray" aria-label="おかずとごはん">
-      <h2>つめるもの</h2>
-      <p class="hint">光っている仕切りに入れるものを選んでください。</p>
+    <section class="card tray" aria-label="Dishes and rice">
+      <h2>What to pack</h2>
+      <p class="hint">Choose something to put in the glowing compartment.</p>
       <div class="items" id="items"></div>
 
       <details>
-        <summary>あそびかた</summary>
-        <p>お客様のご注文をよく読んで、お弁当を詰めましょう。</p>
-        <p>仕切りには形があります。大きな四角にはごはん、丸いカップには丸いおかず、三角には三角のもの、というように、形の合うものだけが入ります。</p>
-        <p>ご注文と違うものや、形の合わないものは入りません。そのときは、もう一度選び直してみてください。時間制限はありません。ゆっくりどうぞ。</p>
+        <summary>How to play</summary>
+        <p>Read the customer's order carefully, then pack the bento.</p>
+        <p>Each compartment has a shape. Rice goes in the large rectangle, round dishes in the round cup, triangular ones in the triangle — only shapes that match will fit.</p>
+        <p>Anything that is not what was ordered, or whose shape does not match, will not go in. If that happens, just pick again. There is no time limit, so take your time.</p>
       </details>
-      <p class="credit">おかずとお客様の絵：<a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Microsoft Fluent Emoji</a>（MIT License）</p>
+      <p class="credit">Dish and customer artwork: <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Microsoft Fluent Emoji</a> (MIT License)</p>
     </section>
   </div>
 </div>
@@ -231,9 +231,9 @@ details p{margin:6px 0}
     </svg>
     <div class="thanks-text">
       <p class="who" id="thanksWho"></p>
-      <h2 id="thanksTitle">ありがとう！</h2>
+      <h2 id="thanksTitle">Thank you!</h2>
       <p class="line" id="thanksLine"></p>
-      <button type="button" class="next" id="next">次のお客様へ</button>
+      <button type="button" class="next" id="next">Next customer</button>
     </div>
   </div>
 </div>
@@ -241,30 +241,30 @@ details p{margin:6px 0}
 <script>
 (() => {
   // ---------------------------------------------------------------- data
-  const SHAPE_NAME = {big:"大きな四角", square:"四角", round:"丸いカップ", tri:"三角", long:"細長い"};
+  const SHAPE_NAME = {big:"large rectangle", square:"square", round:"round cup", tri:"triangle", long:"long narrow"};
 
   const ITEMS = [
-    {id:"shiro",   name:"白ごはん",     shape:"big",    kind:"rice", tags:[],        color:"#F6F3EA", icon:"🍚"},
-    {id:"kuri",    name:"栗ごはん",     shape:"big",    kind:"rice", tags:[],        color:"#F2E3BC", icon:"🌰", top:"🌰"},
-    {id:"genmai",  name:"玄米ごはん",   shape:"big",    kind:"rice", tags:[],        color:"#C39A63", icon:"🌾"},
-    {id:"ume",     name:"梅ごはん",     shape:"big",    kind:"rice", tags:[],        color:"#F6F3EA", ume:true},
-    {id:"sekihan", name:"お赤飯",       shape:"big",    kind:"rice", tags:[],        color:"#D98F8F", dots:true},
-    {id:"tamago",  name:"卵焼き",       shape:"square", tags:["egg"],  color:"#F2CF4A", icon:"🥚"},
-    {id:"salad",   name:"サラダ",       shape:"square", tags:["veg"],   color:"#DCEFC4", icon:"🥗"},
-    {id:"squid",   name:"焼きイカ",     shape:"square", tags:["fish"],  color:"#722F37", icon:"🦑"},
-    {id:"shake",   name:"焼き鮭",       shape:"square", tags:["fish"], color:"#F0A68B", icon:"🐟"},
-    {id:"shoga",   name:"生姜焼き",     shape:"square", tags:["meat"], color:"#B9773F", icon:"🥩"},
-    {id:"karaage", name:"唐揚げ",       shape:"round",  tags:["meat"], color:"#CB8B3C", icon:"🍗"},
-    {id:"tomato",  name:"ミニトマト",   shape:"round",  tags:["veg"],  color:"#A7CF86", icon:"🍅"},
-    {id:"potesara",name:"ポテトサラダ", shape:"round",  tags:["veg"],  color:"#F1E6B6", icon:"🥔"},
-    {id:"broc",    name:"ブロッコリー", shape:"round",  tags:["veg"],  color:"#D3E6BD", icon:"🥦"},
-    {id:"suika",   name:"すいか",       shape:"tri",    tags:["fruit"],color:"#F2938A", icon:"🍉"},
-    {id:"cheese",  name:"チーズ",       shape:"tri",    tags:[],       color:"#F6D96C", icon:"🧀"},
-    {id:"cake",    name:"ケーキ",       shape:"tri",    tags:["sweet"],color:"#F6E2EA", icon:"🍰"},
-    {id:"ebi",     name:"えびフライ",   shape:"long",   tags:["fish"], color:"#E8B45F", icon:"🍤"},
-    {id:"kyuri",   name:"きゅうり漬け", shape:"long",   tags:["veg"],  color:"#ACD392", icon:"🥒"},
-    {id:"kinpira", name:"きんぴら",     shape:"long",   tags:["veg"],  color:"#DA8A3B", icon:"🥕"},
-    {id:"sweetpotato", name:"スイートポテト", shape:"long",   tags:["veg"],  color:"#A77BC0", icon:"🍠"},
+    {id:"shiro",   name:"White Rice",       shape:"big",    kind:"rice", tags:[],        color:"#F6F3EA", icon:"🍚"},
+    {id:"kuri",    name:"Chestnut Rice",    shape:"big",    kind:"rice", tags:[],        color:"#F2E3BC", icon:"🌰", top:"🌰"},
+    {id:"genmai",  name:"Brown Rice",       shape:"big",    kind:"rice", tags:[],        color:"#C39A63", icon:"🌾"},
+    {id:"ume",     name:"Pickled Plum Rice",shape:"big",    kind:"rice", tags:[],        color:"#F6F3EA", ume:true},
+    {id:"sekihan", name:"Red Bean Rice",    shape:"big",    kind:"rice", tags:[],        color:"#D98F8F", dots:true},
+    {id:"tamago",  name:"Rolled Omelette",  shape:"square", tags:["egg"],  color:"#F2CF4A", icon:"🥚"},
+    {id:"salad",   name:"Salad",            shape:"square", tags:["veg"],   color:"#DCEFC4", icon:"🥗"},
+    {id:"squid",   name:"Grilled Squid",    shape:"square", tags:["fish"],  color:"#722F37", icon:"🦑"},
+    {id:"shake",   name:"Grilled Salmon",   shape:"square", tags:["fish"], color:"#F0A68B", icon:"🐟"},
+    {id:"shoga",   name:"Ginger Pork",      shape:"square", tags:["meat"], color:"#B9773F", icon:"🥩"},
+    {id:"karaage", name:"Fried Chicken",    shape:"round",  tags:["meat"], color:"#CB8B3C", icon:"🍗"},
+    {id:"tomato",  name:"Cherry Tomato",    shape:"round",  tags:["veg"],  color:"#A7CF86", icon:"🍅"},
+    {id:"potesara",name:"Potato Salad",     shape:"round",  tags:["veg"],  color:"#F1E6B6", icon:"🥔"},
+    {id:"broc",    name:"Broccoli",         shape:"round",  tags:["veg"],  color:"#D3E6BD", icon:"🥦"},
+    {id:"suika",   name:"Watermelon",       shape:"tri",    tags:["fruit"],color:"#F2938A", icon:"🍉"},
+    {id:"cheese",  name:"Cheese",           shape:"tri",    tags:[],       color:"#F6D96C", icon:"🧀"},
+    {id:"cake",    name:"Cake",             shape:"tri",    tags:["sweet"],color:"#F6E2EA", icon:"🍰"},
+    {id:"ebi",     name:"Fried Shrimp",     shape:"long",   tags:["fish"], color:"#E8B45F", icon:"🍤"},
+    {id:"kyuri",   name:"Pickled Cucumber", shape:"long",   tags:["veg"],  color:"#ACD392", icon:"🥒"},
+    {id:"kinpira", name:"Braised Burdock",  shape:"long",   tags:["veg"],  color:"#DA8A3B", icon:"🥕"},
+    {id:"sweetpotato", name:"Sweet Potato", shape:"long",   tags:["veg"],  color:"#A77BC0", icon:"🍠"},
 
   ];
   const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
@@ -278,7 +278,7 @@ details p{margin:6px 0}
     cake:"images/cake.png", ebi:"images/ebi.png", kyuri:"images/kyuri.png",
     kinpira:"images/kinpira.png", salad:"images/salad.png", squid:"images/squid.png",
     sweetpotato: "images/sweetpotato.png",
-   face_doctor:"images/face_doctor.png",face_farmer:"images/face_farmer.png", 
+   face_doctor:"images/face_doctor.png",face_farmer:"images/face_farmer.png",
    face_ninja:"images/face_ninja.png" ,face_teacher:"images/face_teacher.png" ,
     face_ojii:"images/face_ojii.png", face_obaa:"images/face_obaa.png",
     face_daiku:"images/face_daiku.png", face_gakusei:"images/face_gakusei.png",
@@ -309,28 +309,28 @@ details p{margin:6px 0}
   };
 
   const CUSTOMERS = [
-    {name:"山田のおじいちゃん", face:"face_ojii"},
-    {name:"花子おばあちゃん",   face:"face_obaa"},
-    {name:"大工の源さん",       face:"face_daiku"},
-    {name:"学生のゆうきくん",   face:"face_gakusei"},
-    {name:"看護師のさくらさん", face:"face_kango"},
-    {name:"お孫のみおちゃん",   face:"face_mio"},
-    {name:"機長さん",           face:"face_ekicho"},
-    {name:"梨園のおじさん",      face:"face_farmer"},
-    {name:"お医者さん",     　　 face:"face_doctor"},
-    {name:"忍者",      　　　　　face:"face_ninja"},
-    {name:"まなみ先生",      　　face:"face_teacher"},
+    {name:"Grandpa Yamada",       face:"face_ojii"},
+    {name:"Grandma Hanako",       face:"face_obaa"},
+    {name:"Gen the Carpenter",    face:"face_daiku"},
+    {name:"Yuki the Student",     face:"face_gakusei"},
+    {name:"Sakura the Nurse",     face:"face_kango"},
+    {name:"Little Mio",           face:"face_mio"},
+    {name:"the Captain",          face:"face_ekicho"},
+    {name:"the Orchard Farmer",   face:"face_farmer"},
+    {name:"the Doctor",           face:"face_doctor"},
+    {name:"the Ninja",            face:"face_ninja"},
+    {name:"Ms. Manami",           face:"face_teacher"},
   ];
   const THANKS = [
-    "まあ、きれいに詰めてくれてありがとう。お昼が楽しみです。",
-    "わあ、おいしそう！ 注文どおり、ばっちりです。",
-    "さすがですね。丁寧なお仕事、ありがとうございます。",
-    "風呂敷まで包んでくれて、うれしいなあ。また来ますね。",
-    "いい匂い！ 今日も一日がんばれそうです。",
-    "やった！ 今日も一日頑張ります。",
+    "Oh, you packed it so neatly. Thank you! I'm looking forward to lunch.",
+    "Wow, this looks delicious! Exactly as I ordered.",
+    "Impressive as always. Thank you for the careful work.",
+    "You even wrapped it in a furoshiki cloth. How lovely! I'll come again.",
+    "Smells wonderful! I can take on the whole day now.",
+    "Yay! I'll do my best today.",
   ];
-  const SEASON = {1:"🎍 新しい年",2:"❄️ 寒い日",3:"🌸 春の日",4:"🌷 春うらら",5:"🎏 さわやかな日",6:"☔ 梅雨の日",
-                  7:"🎋 夏の日",8:"🌻 暑い日",9:"🎑 お月見の頃",10:"🍁 秋の朝",11:"🍂 秋の深まる日",12:"⛄ 冬の日"};
+  const SEASON = {1:"🎍 A new year",2:"❄️ A cold day",3:"🌸 A spring day",4:"🌷 A balmy spring day",5:"🎏 A breezy day",6:"☔ A rainy day",
+                  7:"🎋 A summer day",8:"🌻 A hot day",9:"🎑 Moon-viewing season",10:"🍁 An autumn morning",11:"🍂 A deep-autumn day",12:"⛄ A winter day"};
 
   // ---------------------------------------------------------------- state
   const STORE = "bento-puzzle-v1";
@@ -372,26 +372,26 @@ details p{margin:6px 0}
     order = {customer: CUSTOMERS[ci], rice, required, constraint};
     placed = {}; selItem = null; selSlot = firstEmpty();
     render();
-    say("① 光っている仕切りに、② 入れるものを選んでください。");
+    say("① Pick the glowing compartment, then ② choose what to put in it.");
   }
 
   function orderText() {
-    let t = `${order.rice.name}のお弁当をお願いします。`;
-    if (order.required.length) t += `${order.required.map(i => i.name).join("と")}は入れてくださいね。`;
-    if (order.constraint === "meat") t += "お肉は苦手なので、入れないでください。";
-    if (order.constraint === "fish") t += "お魚やえびは苦手なので、入れないでください。";
-    return t + "あとはお任せします。";
+    let t = `I'd like a bento with ${order.rice.name}, please. `;
+    if (order.required.length) t += `Please be sure to include the ${order.required.map(i => i.name).join(" and ")}. `;
+    if (order.constraint === "meat") t += "I'm not fond of meat, so please leave it out. ";
+    if (order.constraint === "fish") t += "I'm not fond of fish or shrimp, so please leave them out. ";
+    return t + "I'll leave the rest up to you.";
   }
 
   // ---------------------------------------------------------------- rules
   function check(slotId, item) {
     const slot = slotById(slotId);
     if (item.shape !== slot.shape)
-      return `「${item.name}」は、この${SHAPE_NAME[slot.shape]}の仕切りには形が合わないようです。もう一度選んでみましょう。`;
+      return `The ${item.name} doesn't fit the shape of this ${SHAPE_NAME[slot.shape]} compartment. Let's try another one.`;
     if (item.kind === "rice" && item.id !== order.rice.id)
-      return `お客様のご注文は「${order.rice.name}」でしたね。もう一度選んでみましょう。`;
+      return `The customer ordered ${order.rice.name}. Let's choose again.`;
     if (order.constraint && item.tags.includes(order.constraint))
-      return `お客様は${order.constraint === "meat" ? "お肉" : "お魚やえび"}が苦手でしたね。ほかのものにしましょう。`;
+      return `The customer isn't fond of ${order.constraint === "meat" ? "meat" : "fish or shrimp"}. Let's pick something else.`;
 
     const sim = Object.assign({}, placed, {[slotId]: item.id});
     const placedIds = new Set(Object.values(sim));
@@ -400,7 +400,7 @@ details p{margin:6px 0}
     for (const s of slots()) if (!sim[s.id]) empty[s.shape] = (empty[s.shape] || 0) + 1;
     for (const shape in need)
       if (need[shape].length > (empty[shape] || 0))
-        return `このままだと、ご注文の「${need[shape][0].name}」を入れる場所がなくなってしまいます。ほかのものにしましょう。`;
+        return `If you do this, there won't be any room left for the ordered ${need[shape][0].name}. Let's pick something else.`;
     return null;
   }
 
@@ -430,10 +430,10 @@ details p{margin:6px 0}
     selSlot = done ? null : firstEmpty(slotId);
     render();
     if (done) {
-      say("できあがりました！ 風呂敷に包みますね。", "ok");
+      say("All done! Let me wrap it in the furoshiki cloth.", "ok");
       setTimeout(finish, 650);
     } else {
-      say(`「${item.name}」を詰めました。つぎの光っている仕切りへどうぞ。`, "ok");
+      say(`Packed the ${item.name}. On to the next glowing compartment.`, "ok");
     }
   }
 
@@ -498,7 +498,7 @@ details p{margin:6px 0}
     }
     for (const s of slots()) {
       const item = placed[s.id] ? byId[placed[s.id]] : null;
-      const label = `${SHAPE_NAME[s.shape]}の仕切り、${item ? item.name + "が入っています" : "空いています"}`;
+      const label = `${SHAPE_NAME[s.shape]} compartment, ${item ? item.name + " is inside" : "empty"}`;
       html += `<g class="slot" data-slot="${s.id}" tabindex="0" role="button" aria-label="${label}">
         <clipPath id="clip-${s.id}">${shapeMarkup(s, "")}</clipPath>`;
       if (s.type === "circle") html += `<circle cx="${s.cx}" cy="${s.cy}" r="${s.r + 5}" fill="#F3EFE4"/>`;
@@ -527,12 +527,12 @@ details p{margin:6px 0}
 
   function renderOrder() {
     $("face").innerHTML = `<img src="${IMG[order.customer.face]}" alt="">`;
-    $("who").textContent = `${order.customer.name}のご注文`;
+    $("who").textContent = `Order from ${order.customer.name}`;
     $("order").textContent = orderText();
     const ids = new Set(Object.values(placed));
     const memo = [order.rice, ...order.required].map(i =>
       `<li class="${ids.has(i.id) ? "done" : ""}">${ids.has(i.id) ? "✓ " : ""}${i.name}</li>`);
-    if (order.constraint) memo.push(`<li class="ng">${order.constraint === "meat" ? "お肉なし" : "お魚・えびなし"}</li>`);
+    if (order.constraint) memo.push(`<li class="ng">${order.constraint === "meat" ? "No meat" : "No fish / shrimp"}</li>`);
     $("checklist").innerHTML = memo.join("");
   }
 
@@ -590,8 +590,8 @@ details p{margin:6px 0}
     selSlot = id;
     render();
     const g = document.querySelector(`#bento .slot[data-slot="${id}"]`); if (g) g.focus();
-    if (placed[id]) say(`「${byId[placed[id]].name}」が入っています。入れ替えるときは「取り出す」を押してください。`);
-    else say(`${SHAPE_NAME[s.shape]}の仕切りを選びました。入れるものを選んでください。`);
+    if (placed[id]) say(`The ${byId[placed[id]].name} is inside. To swap it, press "Take out".`);
+    else say(`Selected the ${SHAPE_NAME[s.shape]} compartment. Now choose what to put in it.`);
   }
 
   $("items").addEventListener("click", e => {
@@ -600,7 +600,7 @@ details p{margin:6px 0}
     if (selSlot && !placed[selSlot]) { tryPlace(selSlot, id); return; }
     selItem = selItem === id ? null : id;
     renderItems();
-    if (selItem) say(`「${byId[id].name}」を選びました。入れる仕切りをタップしてください。`);
+    if (selItem) say(`Selected the ${byId[id].name}. Now tap a compartment to put it in.`);
   });
 
   $("takeOut").addEventListener("click", () => {
@@ -608,12 +608,12 @@ details p{margin:6px 0}
     const name = byId[placed[selSlot]].name;
     delete placed[selSlot];
     render();
-    say(`「${name}」を取り出しました。入れるものを選び直してください。`);
+    say(`Took out the ${name}. Please choose what to put in again.`);
   });
   $("clearAll").addEventListener("click", () => {
     placed = {}; selItem = null; selSlot = firstEmpty();
     render();
-    say("お弁当箱を空にしました。はじめから詰めてみましょう。");
+    say("Emptied the bento box. Let's pack it from the start.");
   });
   document.querySelectorAll(".levels button").forEach(b => b.addEventListener("click", () => {
     level = b.dataset.level; saved.level = level; save();
@@ -626,7 +626,7 @@ details p{margin:6px 0}
 
   // ---------------------------------------------------------------- start
   const m = new Date().getMonth() + 1;
-  $("greet").textContent = `${SEASON[m]}、お弁当屋さんへようこそ! ゆっくり詰めていきましょう。`;
+  $("greet").textContent = `${SEASON[m]} — welcome to the bento shop! Let's pack at a relaxed pace.`;
   newOrder();
 })();
 </script>
